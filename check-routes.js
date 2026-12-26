@@ -1,5 +1,5 @@
 // This uses the same world transforms and collision checks as the walk controls.
-export function checkRoutes(rooms,valid,X,Z,setLevel){
+export function checkRoutes(rooms,valid,X,Z,setLevel,tourPath){
  const failed=[]
  let count=0
  const check=(ok,label)=>{if(!ok)failed.push(label)}
@@ -31,7 +31,7 @@ export function checkRoutes(rooms,valid,X,Z,setLevel){
    room.update(1)
    check(!pass(door.cx,room.d),id+' reclosed')
   }
-  for(let [a,b] of [[[390,480],[203,480]],[[203,480],[203,462]],[[203,462],[94,462]]]){
+  for(let [a,b] of tourPath.slice(1).map((pt,i)=>[tourPath[i],pt])){
    check(trace(a,b,(u,v)=>valid(X(u),Z(v)),320),'corridor '+(level+1)+' at '+a)
   }
  }
